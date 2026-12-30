@@ -72,6 +72,25 @@
     }
   });
 
+  // Mode sombre : le choix est garde d'une page a l'autre
+  var lune = document.querySelector('.lune'), racine = document.documentElement;
+  if (lune) {
+    var lire = function () { try { return localStorage.getItem('theme') === 'sombre'; } catch (e) { return racine.classList.contains('sombre'); } };
+    var peindre = function (nuit) {
+      racine.classList.toggle('sombre', nuit);
+      var t = nuit ? 'Passer en mode clair' : 'Passer en mode sombre';
+      lune.setAttribute('aria-label', t); lune.title = t;
+    };
+    peindre(lire()); lune.hidden = false;
+    lune.addEventListener('click', function () {
+      var nuit = !racine.classList.contains('sombre');
+      try { localStorage.setItem('theme', nuit ? 'sombre' : 'clair'); } catch (e) { /* stockage bloque : le choix vaut pour cette page */ }
+      peindre(nuit);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) peindre(lire()); });
+    window.addEventListener('storage', function (e) { if (e.key === 'theme') peindre(lire()); });
+  }
+
   // Mot du jour et mot au hasard
   var jour = document.getElementById('jour');
   if (jour && MOTS.length) {

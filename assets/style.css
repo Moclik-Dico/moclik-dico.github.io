@@ -3,7 +3,20 @@
   --bleu: #1c49d8; --brume: #e3e6f7; --corail: #e8574a; --corail-texte: #b83a2d; --filet: #e2d2bd;
   --serif: "Source Serif 4", "Noto Serif", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --sur-encre: #fff; --sur-bleu: #fff; --pont: #171b5c;
   color-scheme: light;
+}
+@media screen {
+  .sombre {
+    --papier: #12153f; --feuille: #1a1e52; --encre: #feeedb; --texte: #dfe2f5; --doux: #aab0dc;
+    --bleu: #a3b8ff; --brume: #272c69; --corail: #f07a6c; --corail-texte: #ff9d90; --filet: #363c7c;
+    --sur-encre: #12153f; --sur-bleu: #12153f; --pont: #1d2260;
+    color-scheme: dark;
+  }
+  .sombre .illus img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  .sombre .pied img { mix-blend-mode: normal; background: #fff; padding: 6px 10px; border-radius: 10px; }
+  .sombre .btn { background: #dfe2f5; border-color: #dfe2f5; color: #12153f; }
+  .sombre .btn:hover { background: #feeedb; border-color: #feeedb; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
@@ -16,7 +29,7 @@ sup { font-size: .68em; line-height: 0; }
 :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 4px; }
 .cadre { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
 .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.saut { position: absolute; left: 1rem; top: -4rem; background: var(--encre); color: #fff; padding: .6rem 1rem; z-index: 20; }
+.saut { position: absolute; left: 1rem; top: -4rem; background: var(--encre); color: var(--sur-encre); padding: .6rem 1rem; z-index: 20; }
 .saut:focus { top: 1rem; }
 
 /* En-tete */
@@ -28,6 +41,13 @@ sup { font-size: .68em; line-height: 0; }
 .tete nav a:hover { border-color: var(--filet); }
 .tete nav a[aria-current] { border-color: var(--bleu); font-weight: 600; }
 .tete .recherche { margin-left: auto; width: min(290px, 100%); }
+.lune { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: auto; color: var(--encre); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.recherche + .lune { margin-left: -1rem; }
+.lune[hidden] { display: none; }
+.lune:hover { background: var(--brume); }
+.lune svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.i-soleil, .sombre .i-lune { display: none; }
+.sombre .i-soleil { display: block; }
 
 /* Recherche */
 .recherche { position: relative; }
@@ -56,7 +76,7 @@ sup { font-size: .68em; line-height: 0; }
 .az { display: flex; flex-wrap: wrap; gap: .3rem; }
 .az a { font: 600 1.12rem/1 var(--serif); color: var(--encre); text-decoration: none; min-width: 2.2rem; padding: .6rem .3rem; text-align: center; border-radius: 8px; }
 .az a:hover { background: var(--brume); }
-.az a[aria-current] { background: var(--bleu); color: #fff; }
+.az a[aria-current] { background: var(--bleu); color: var(--sur-bleu); }
 .bande { background: var(--feuille); border-block: 1px solid var(--filet); }
 .bande .az { justify-content: space-between; padding-block: .8rem; }
 .jour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.5rem 3.5rem; padding-block: 4rem; align-items: start; }
@@ -67,7 +87,7 @@ sup { font-size: .68em; line-height: 0; }
 .jour .mot a { color: var(--encre); text-decoration: none; }
 .jour .mot a:hover { color: var(--bleu); }
 .jour .def { font: 400 1.25rem/1.55 var(--serif); margin: .8rem 0 1.1rem; }
-.pont { background: var(--encre); color: #fff; }
+.pont { background: var(--pont); color: #fff; }
 .pont .cadre { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: center; padding-block: 3.5rem; }
 .pont p { font: italic 500 clamp(1.8rem, 3.6vw, 2.8rem)/1.2 var(--serif); text-wrap: balance; }
 .pont div div { font-size: 1.05rem; }
@@ -75,7 +95,7 @@ sup { font-size: .68em; line-height: 0; }
 
 /* Boutons */
 .btn { font: 500 .97rem/1.2 var(--sans); display: inline-block; color: var(--encre); background: transparent; border: 1.5px solid var(--encre); border-radius: 9px; padding: .65rem 1rem; cursor: pointer; text-decoration: none; }
-.btn:hover { background: var(--encre); color: #fff; }
+.btn:hover { background: var(--encre); color: var(--sur-encre); }
 .btn[hidden] { display: none; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 
@@ -115,7 +135,7 @@ sup { font-size: .68em; line-height: 0; }
 .filtres { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.6rem 0 .5rem; }
 .filtres button { font: inherit; font-size: .95rem; color: var(--encre); background: transparent; border: 1.5px solid var(--filet); border-radius: 8px; padding: .45rem .85rem; cursor: pointer; }
 .filtres button:hover { border-color: var(--encre); }
-.filtres button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: #fff; }
+.filtres button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: var(--sur-encre); }
 .compte { color: var(--doux); font-size: .95rem; margin-bottom: 1rem; }
 .lettre { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding-block: 1.6rem; border-top: 1px solid var(--filet); }
 .lettre[hidden], .lettre li[hidden] { display: none; }
@@ -153,6 +173,8 @@ sup { font-size: .68em; line-height: 0; }
   .voisins p { display: none; }
   .voisins ul { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
   .bande .az { justify-content: flex-start; }
+  .tete .cadre { position: relative; }
+  .lune, .recherche + .lune { position: absolute; top: .3rem; right: 0; margin: 0; }
 }
 @media (max-width: 620px) {
   .tete .recherche { width: 100%; }
@@ -183,4 +205,4 @@ sup { font-size: .68em; line-height: 0; }
 .btn:active { transform: scale(.97); }
 .lettre li a:hover { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
-@media print { .tete nav, .recherche, .bande, .voisins, .actions, .suite, .pied { display: none; } body { background: #fff; } .lexique { display: block; } }
+@media print { .tete nav, .lune, .recherche, .bande, .voisins, .actions, .suite, .pied { display: none; } body { background: #fff; } .lexique { display: block; } }
