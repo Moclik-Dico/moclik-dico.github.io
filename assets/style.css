@@ -40,6 +40,10 @@ sup { font-size: .68em; line-height: 0; }
 .tete nav a { color: var(--encre); text-decoration: none; font-size: .97rem; padding: .45rem 0; border-bottom: 2px solid transparent; }
 .tete nav a:hover { border-color: var(--filet); }
 .tete nav a[aria-current] { border-color: var(--bleu); font-weight: 600; }
+.tete nav a[href$="dictionnaire.html"]:not([aria-current]) { position: relative; font-weight: 600; border-color: transparent; }
+.tete nav a[href$="dictionnaire.html"]:not([aria-current])::after { content: ""; position: absolute; inset: auto 0 -2px; height: 3px; border-radius: 2px; background: var(--corail); transform-origin: left; animation: trait 2.8s ease-in-out infinite; }
+.tete nav a[href$="dictionnaire.html"]:not([aria-current]):hover::after { animation: none; }
+@keyframes trait { 0% { transform: scaleX(0); } 45%, 78% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
 .tete .recherche { margin-left: auto; width: min(290px, 100%); }
 .lune { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: auto; color: var(--encre); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
 .recherche + .lune { margin-left: -1rem; }
