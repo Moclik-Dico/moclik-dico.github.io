@@ -173,6 +173,9 @@ sup { font-size: .68em; line-height: 0; }
   .voisins p { display: none; }
   .voisins ul { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
   .bande .az { justify-content: flex-start; }
+  .pied .cadre { justify-content: center; gap: 1.2rem 1.5rem; }
+  .pied img { height: 72px; }
+  .pied p { order: 1; flex: 0 0 100%; max-width: none; text-align: center; text-wrap: balance; }
   .tete .cadre { position: relative; }
   .lune, .recherche + .lune { position: absolute; top: .3rem; right: 0; margin: 0; }
 }
